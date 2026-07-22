@@ -1,0 +1,50 @@
+KEEPING WATCH – AI VERIFICATION REPORT
+Name: Yamini
+Project: Project 9 – Ask Your Logs
+Question 1: Why did checkout fail at 14:05?
+
+Manual Investigation:
+Using OpenSearch queries, I identified that the payment service generated an ERROR stating "authorize failed: upstream timeout" with HTTP status 504. Immediately afterward, the checkout service logged "checkout aborted." These correlated log entries confirmed that the payment service timeout was the root cause of the checkout failure.
+
+AI Investigation:
+The ask_logs.py script was executed successfully after installing the required Python dependencies. However, the script required OpenAI API credentials (or a compatible local AI endpoint), which were unavailable in the lab environment. Therefore, an AI-generated filter could not be produced.
+
+Verdict:
+The manual investigation confirmed that the payment service upstream timeout (HTTP 504) caused the checkout failure. Since the AI query could not be executed, the manually verified OpenSearch investigation served as the authoritative source of the findings.
+
+------------------------------------------------------------
+
+Question 2: Which users were affected?
+
+Manual Investigation:
+Using OpenSearch queries on the user, cart_id, and trace_id fields, I identified the affected users and correlated their transactions with the failed payment requests.
+
+AI Investigation:
+The AI-assisted query could not be executed because API authentication or a compatible AI endpoint was unavailable.
+
+Verdict:
+The affected users were successfully identified through manual OpenSearch queries and trace correlation.
+
+------------------------------------------------------------
+
+Question 3: What was the root cause versus the symptom?
+
+Manual Investigation:
+
+Root Cause:
+The payment service authorization failed because of an upstream timeout (HTTP 504).
+
+Symptom:
+The checkout service aborted the transaction after the payment service failed, resulting in the customer-visible checkout failure.
+
+AI Investigation:
+The AI-generated filter was unavailable because the script could not connect to an AI model endpoint.
+
+Verdict:
+Manual log correlation confirmed that the payment authorization timeout (HTTP 504) was the root cause, while the checkout failure was the resulting symptom.
+
+------------------------------------------------------------
+
+Final Conclusion
+
+Although the AI-assisted script could not complete the analysis because API credentials or an OpenAI-compatible endpoint were unavailable, the manual investigation successfully identified the incident's root cause, affected users, and correlated events. This project demonstrates that AI can assist observability workflows, but manual verification remains essential for accurate incident response and operational decision-making.

@@ -1,0 +1,92 @@
+AGENT LOG
+
+Project: Project 9 – Ask Your Logs
+Student: Yamini
+
+------------------------------------------------------------
+
+Task 1 – Deploy Observability Stack
+
+Objective:
+Deploy Docker Compose services for Prometheus, Grafana, OpenSearch, OpenSearch Dashboards, and supporting containers.
+
+Action:
+Started the observability environment using Docker Compose and verified that all services were running successfully.
+
+Result:
+The monitoring environment was deployed successfully.
+
+Verification:
+Docker Desktop confirmed that all required containers were running without errors.
+
+------------------------------------------------------------
+
+Task 2 – Import Sample Logs
+
+Objective:
+Load the provided sample log dataset into OpenSearch.
+
+Action:
+Converted the sample logs into NDJSON format and imported them using the OpenSearch Bulk API.
+
+Result:
+Fourteen log documents were successfully indexed.
+
+Verification:
+OpenSearch Dashboards confirmed that all imported documents were available for searching.
+
+------------------------------------------------------------
+
+Task 3 – Manual Incident Investigation
+
+Objective:
+Determine the cause of the checkout failure.
+
+Action:
+Executed OpenSearch queries to locate ERROR events, correlate trace identifiers, and review affected transactions.
+
+Result:
+The payment service generated an "authorize failed: upstream timeout" (HTTP 504), causing the checkout service to abort customer transactions.
+
+Verification:
+Manual log correlation confirmed the root cause and reconstructed the complete sequence of events.
+
+------------------------------------------------------------
+
+Task 4 – Configure Grafana Monitoring
+
+Objective:
+Verify monitoring connectivity using Prometheus metrics.
+
+Action:
+Connected Grafana to Prometheus and executed the PromQL query:
+
+up
+
+Result:
+Grafana successfully displayed metrics for all configured monitoring targets.
+
+Verification:
+The dashboard confirmed successful communication between Prometheus and monitored services.
+
+------------------------------------------------------------
+
+Task 5 – AI-Assisted Investigation
+
+Objective:
+Evaluate AI-assisted log analysis using ask_logs.py.
+
+Action:
+Installed the required Python dependencies and executed ask_logs.py.
+
+Result:
+The script initialized correctly but required an OpenAI-compatible endpoint or API credentials, which were unavailable in the lab environment. Therefore, AI-generated log filters could not be produced.
+
+Verification:
+The limitation was caused by unavailable AI authentication rather than an error in the observability environment. Manual OpenSearch investigation successfully identified the payment timeout, affected users, and correlated trace identifiers.
+
+------------------------------------------------------------
+
+Overall Summary
+
+The observability platform was successfully deployed and validated. Manual investigation accurately identified the payment service timeout as the root cause of the checkout failure. Although AI-assisted log analysis could not be completed because authentication credentials were unavailable, the manual investigation provided reliable and verifiable results that satisfied the project objectives.
